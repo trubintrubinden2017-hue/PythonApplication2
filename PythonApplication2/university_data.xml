@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<university>
+  <name>Технический Университет</name>
+  <export_date>2025-11-14T17:27:22.296922</export_date>
+  <students>
+    <student>
+      <person_id>1</person_id>
+      <name>Иван Петров</name>
+      <email>ivan@university.com</email>
+      <major>Информатика</major>
+      <enrollment_year>2023</enrollment_year>
+      <courses>
+        <course>
+          <course_id>1001</course_id>
+          <grade>85.5</grade>
+        </course>
+      </courses>
+      <gpa>85.5</gpa>
+      <completed_courses>1</completed_courses>
+    </student>
+    <student>
+      <person_id>2</person_id>
+      <name>Мария Сидорова</name>
+      <email>maria@university.com</email>
+      <major>Математика</major>
+      <enrollment_year>2022</enrollment_year>
+      <courses>
+        <course>
+          <course_id>1001</course_id>
+          <grade>92.0</grade>
+        </course>
+        <course>
+          <course_id>1002</course_id>
+          <grade>88.5</grade>
+        </course>
+      </courses>
+      <gpa>90.25</gpa>
+      <completed_courses>2</completed_courses>
+    </student>
+    <student>
+      <person_id>3</person_id>
+      <name>Алексей Иванов</name>
+      <email>alex@university.com</email>
+      <major>Физика</major>
+      <enrollment_year>2023</enrollment_year>
+      <courses>
+        <course>
+          <course_id>1003</course_id>
+          <grade>None</grade>
+        </course>
+      </courses>
+      <gpa>0.0</gpa>
+      <completed_courses>0</completed_courses>
+    </student>
+  </students>
+  <professors>
+    <professor>
+      <person_id>101</person_id>
+      <name>Доктор Смит</name>
+      <email>smith@university.com</email>
+      <department>Информатика</department>
+      <salary>75000</salary>
+      <courses_taught/>
+    </professor>
+    <professor>
+      <person_id>102</person_id>
+      <name>Профессор Джонс</name>
+      <email>jones@university.com</email>
+      <department>Математика</department>
+      <salary>80000</salary>
+      <courses_taught/>
+    </professor>
+  </professors>
+</university>

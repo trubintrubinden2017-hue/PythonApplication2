@@ -1,0 +1,101 @@
+{
+  "university_name": "Технический Университет",
+  "students": {
+    "1": {
+      "person_id": 1,
+      "name": "Иван Петров",
+      "email": "ivan@university.com",
+      "major": "Информатика",
+      "enrollment_year": 2023,
+      "courses": {
+        "1001": 85.5
+      },
+      "gpa": 85.5,
+      "completed_courses": 1
+    },
+    "2": {
+      "person_id": 2,
+      "name": "Мария Сидорова",
+      "email": "maria@university.com",
+      "major": "Математика",
+      "enrollment_year": 2022,
+      "courses": {
+        "1001": 92.0,
+        "1002": 88.5
+      },
+      "gpa": 90.25,
+      "completed_courses": 2
+    },
+    "3": {
+      "person_id": 3,
+      "name": "Алексей Иванов",
+      "email": "alex@university.com",
+      "major": "Физика",
+      "enrollment_year": 2023,
+      "courses": {
+        "1003": null
+      },
+      "gpa": 0.0,
+      "completed_courses": 0
+    }
+  },
+  "professors": {
+    "101": {
+      "person_id": 101,
+      "name": "Доктор Смит",
+      "email": "smith@university.com",
+      "department": "Информатика",
+      "salary": 75000,
+      "courses_taught": []
+    },
+    "102": {
+      "person_id": 102,
+      "name": "Профессор Джонс",
+      "email": "jones@university.com",
+      "department": "Математика",
+      "salary": 80000,
+      "courses_taught": []
+    }
+  },
+  "courses": {
+    "1001": {
+      "course_id": 1001,
+      "name": "Программирование на Python",
+      "credits": 3,
+      "max_students": 30,
+      "professor_id": 101,
+      "enrolled_students": [
+        1,
+        2
+      ],
+      "available_slots": 28,
+      "current_enrollment": 2
+    },
+    "1002": {
+      "course_id": 1002,
+      "name": "Линейная алгебра",
+      "credits": 4,
+      "max_students": 25,
+      "professor_id": 102,
+      "enrolled_students": [
+        2
+      ],
+      "available_slots": 24,
+      "current_enrollment": 1
+    },
+    "1003": {
+      "course_id": 1003,
+      "name": "Общая физика",
+      "credits": 5,
+      "max_students": 35,
+      "professor_id": 101,
+      "enrolled_students": [
+        3
+      ],
+      "available_slots": 34,
+      "current_enrollment": 1
+    }
+  },
+  "departments": {},
+  "export_date": "2025-11-14T17:27:22.295923"
+}
