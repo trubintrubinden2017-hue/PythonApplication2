@@ -1,4 +1,4 @@
-﻿import json
+import json
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 from datetime import datetime
@@ -11,33 +11,31 @@ class UniversityError(Exception):
 
 
 class StudentNotFoundError(UniversityError):
-    """Студент не найден."""
+    "Студент не найден."
     pass
 
 
 class CourseNotFoundError(UniversityError):
-    """Курс не найден."""
+    "Курс не найден."
     pass
 
 
 class DuplicateEnrollmentError(UniversityError):
-    """Повторная запись на курс."""
+    "Повторная запись на курс."
     pass
 
 
 class InvalidGradeError(UniversityError):
-    """Некорректная оценка."""
+    "Некорректная оценка."
     pass
 
 
 class FileOperationError(UniversityError):
-    """Ошибка работы с файлами."""
+    "Ошибка работы с файлами."
     pass
 
 
-class Person:
-    """Базовый класс для всех людей в университете."""
-    
+class Person:#Базовый класс для всех людей в университете
     def __init__(self, person_id: int, name: str, email: str):
         self._validate_id(person_id)
         self._validate_name(name)
@@ -47,23 +45,19 @@ class Person:
         self.name = name
         self.email = email
     
-    def _validate_id(self, person_id: int) -> None:
-        """Проверка валидности ID."""
+    def _validate_id(self, person_id: int) -> None:#Проверка валидности ID
         if not isinstance(person_id, int) or person_id <= 0:
             raise ValueError("ID должен быть положительным целым числом")
     
-    def _validate_name(self, name: str) -> None:
-        """Проверка валидности имени."""
+    def _validate_name(self, name: str) -> None:#Проверка валидности имени
         if not name or not isinstance(name, str) or not name.strip():
             raise ValueError("Имя не может быть пустым")
     
-    def _validate_email(self, email: str) -> None:
-        """Проверка валидности email."""
+    def _validate_email(self, email: str) -> None:#Проверка валидности email
         if not email or not isinstance(email, str) or "@" not in email:
             raise ValueError("Некорректный email")
     
-    def to_dict(self) -> Dict[str, Any]:
-        """Преобразование объекта в словарь."""
+    def to_dict(self) -> Dict[str, Any]:#Преобразование объекта в словарь
         return {
             'person_id': self.person_id,
             'name': self.name,
@@ -78,8 +72,6 @@ class Person:
 
 
 class Student(Person):
-    """Класс студента."""
-    
     def __init__(self, person_id: int, name: str, email: str, major: str, enrollment_year: int):
         super().__init__(person_id, name, email)
         self._validate_enrollment_year(enrollment_year)
@@ -87,27 +79,23 @@ class Student(Person):
         
         self.major = major
         self.enrollment_year = enrollment_year
-        self.courses: Dict[int, Optional[float]] = {}  # course_id -> grade
+        self.courses: Dict[int, Optional[float]] = {}  
     
-    def _validate_enrollment_year(self, year: int) -> None:
-        """Проверка валидности года поступления."""
+    def _validate_enrollment_year(self, year: int) -> None:#Проверка года поступления
         current_year = datetime.now().year
         if not isinstance(year, int) or year < 1900 or year > current_year:
             raise ValueError(f"Год поступления должен быть целым числом между 1900 и {current_year}")
     
-    def _validate_major(self, major: str) -> None:
-        """Проверка валидности специальности."""
+    def _validate_major(self, major: str) -> None:#Проверка  специальности
         if not major or not isinstance(major, str):
             raise ValueError("Специальность не может быть пустой")
     
-    def enroll_in_course(self, course_id: int, course_name: str) -> None:
-        """Запись студента на курс."""
+    def enroll_in_course(self, course_id: int, course_name: str) -> None:#Запись студента на курс
         if course_id in self.courses:
             raise DuplicateEnrollmentError(f"Студент уже записан на курс '{course_name}'")
-        self.courses[course_id] = None  # None означает, что курс еще не завершен
+        self.courses[course_id] = None  
     
-    def add_grade(self, course_id: int, grade: float) -> None:
-        """Добавление оценки за курс."""
+    def add_grade(self, course_id: int, grade: float) -> None:#Добавление оценки за курс
         if course_id not in self.courses:
             raise CourseNotFoundError(f"Студент не записан на курс с ID {course_id}")
         
@@ -116,8 +104,7 @@ class Student(Person):
         
         self.courses[course_id] = float(grade)
     
-    def get_gpa(self) -> float:
-        """Расчет среднего балла (GPA)."""
+    def get_gpa(self) -> float:#Расчет среднего балла (GPA)
         if not self.courses:
             return 0.0
         
@@ -127,12 +114,10 @@ class Student(Person):
         
         return round(sum(completed_courses) / len(completed_courses), 2)
     
-    def get_completed_courses_count(self) -> int:
-        """Получение количества завершенных курсов."""
+    def get_completed_courses_count(self) -> int:#Получение количества завершенных курсов
         return len([grade for grade in self.courses.values() if grade is not None])
     
-    def to_dict(self) -> Dict[str, Any]:
-        """Преобразование объекта Student в словарь."""
+    def to_dict(self) -> Dict[str, Any]:#Преобразование объекта Student в словарь
         data = super().to_dict()
         data.update({
             'major': self.major,
@@ -145,8 +130,6 @@ class Student(Person):
 
 
 class Professor(Person):
-    """Класс преподавателя."""
-    
     def __init__(self, person_id: int, name: str, email: str, department: str, salary: float):
         super().__init__(person_id, name, email)
         self._validate_salary(salary)
@@ -156,23 +139,19 @@ class Professor(Person):
         self.salary = salary
         self.courses_taught: List[int] = []
     
-    def _validate_salary(self, salary: float) -> None:
-        """Проверка валидности зарплаты."""
+    def _validate_salary(self, salary: float) -> None:#Проверка  зарплаты
         if not isinstance(salary, (int, float)) or salary < 0:
             raise ValueError("Зарплата должна быть неотрицательным числом")
     
-    def _validate_department(self, department: str) -> None:
-        """Проверка валидности кафедры."""
+    def _validate_department(self, department: str) -> None: #Проверка  кафедры
         if not department or not isinstance(department, str):
             raise ValueError("Кафедра не может быть пустой")
     
-    def assign_course(self, course_id: int) -> None:
-        """Назначение курса преподавателю."""
+    def assign_course(self, course_id: int) -> None:#Назначение курса преподавателю
         if course_id not in self.courses_taught:
             self.courses_taught.append(course_id)
     
-    def to_dict(self) -> Dict[str, Any]:
-        """Преобразование объекта Professor в словарь."""
+    def to_dict(self) -> Dict[str, Any]:#Преобразование объекта Professor в словарь
         data = super().to_dict()
         data.update({
             'department': self.department,
@@ -183,8 +162,6 @@ class Professor(Person):
 
 
 class Course:
-    """Класс курса."""
-    
     def __init__(self, course_id: int, name: str, credits: int, max_students: int):
         self._validate_course_data(course_id, credits, max_students)
         self._validate_name(name)
@@ -196,8 +173,7 @@ class Course:
         self.professor_id: Optional[int] = None
         self.enrolled_students: List[int] = []
     
-    def _validate_course_data(self, course_id: int, credits: int, max_students: int) -> None:
-        """Проверка валидности данных курса."""
+    def _validate_course_data(self, course_id: int, credits: int, max_students: int) -> None:#Проверка данных курса
         if not isinstance(course_id, int) or course_id <= 0:
             raise ValueError("ID курса должен быть положительным целым числом")
         if not isinstance(credits, int) or credits <= 0:
@@ -205,17 +181,14 @@ class Course:
         if not isinstance(max_students, int) or max_students <= 0:
             raise ValueError("Максимальное количество студентов должно быть положительным целым числом")
     
-    def _validate_name(self, name: str) -> None:
-        """Проверка валидности названия курса."""
+    def _validate_name(self, name: str) -> None:#Проверка  названия курса
         if not name or not isinstance(name, str):
             raise ValueError("Название курса не может быть пустым")
     
-    def assign_professor(self, professor_id: int) -> None:
-        """Назначение преподавателя на курс."""
+    def assign_professor(self, professor_id: int) -> None:#Назначение преподавателя на курс
         self.professor_id = professor_id
     
-    def enroll_student(self, student_id: int) -> None:
-        """Запись студента на курс."""
+    def enroll_student(self, student_id: int) -> None:#Запись студента на курс
         if len(self.enrolled_students) >= self.max_students:
             raise UniversityError(f"Курс '{self.name}' заполнен (максимум: {self.max_students})")
         if student_id in self.enrolled_students:
@@ -223,12 +196,10 @@ class Course:
         
         self.enrolled_students.append(student_id)
     
-    def get_available_slots(self) -> int:
-        """Получение количества свободных мест на курсе."""
+    def get_available_slots(self) -> int:#Получение количества свободных мест на курсе
         return self.max_students - len(self.enrolled_students)
     
-    def to_dict(self) -> Dict[str, Any]:
-        """Преобразование объекта Course в словарь."""
+    def to_dict(self) -> Dict[str, Any]:#Преобразование объекта Course в словарь
         return {
             'course_id': self.course_id,
             'name': self.name,
@@ -241,9 +212,7 @@ class Course:
         }
 
 
-class Department:
-    "Класс факультета."
-    
+class Department:#Класс факультета
     def __init__(self, department_id: int, name: str, budget: float):
         self._validate_department_data(department_id, budget)
         self._validate_name(name)
@@ -254,30 +223,25 @@ class Department:
         self.professors: List[Professor] = []
         self.courses: List[Course] = []
     
-    def _validate_department_data(self, department_id: int, budget: float) -> None:
-        "Проверка валидности данных факультета."
+    def _validate_department_data(self, department_id: int, budget: float) -> None:#Проверка  данных факультета
         if not isinstance(department_id, int) or department_id <= 0:
             raise ValueError("ID факультета должен быть положительным целым числом")
         if not isinstance(budget, (int, float)) or budget < 0:
             raise ValueError("Бюджет должен быть неотрицательным числом")
     
-    def _validate_name(self, name: str) -> None:
-        "Проверка валидности названия факультета."
+    def _validate_name(self, name: str) -> None:#Проверка названия факультета
         if not name or not isinstance(name, str):
             raise ValueError("Название факультета не может быть пустым")
     
-    def add_professor(self, professor: Professor) -> None:
-        "Добавление преподавателя на факультет."
+    def add_professor(self, professor: Professor) -> None:#Добавление преподавателя на факультет
         if professor not in self.professors:
             self.professors.append(professor)
     
-    def add_course(self, course: Course) -> None:
-        "Добавление курса на факультет."
+    def add_course(self, course: Course) -> None:#Добавление курса на факультет
         if course not in self.courses:
             self.courses.append(course)
     
-    def to_dict(self) -> Dict[str, Any]:
-        """Преобразование объекта Department в словарь."""
+    def to_dict(self) -> Dict[str, Any]:#Преобразование объекта Department в словарь
         return {
             'department_id': self.department_id,
             'name': self.name,
@@ -287,9 +251,7 @@ class Department:
         }
 
 
-class University:
-    """Основной класс университета."""
-    
+class University:#Основной класс университета 
     def __init__(self, name: str):
         self.name = name
         self.students: Dict[int, Student] = {}
@@ -297,32 +259,27 @@ class University:
         self.courses: Dict[int, Course] = {}
         self.departments: Dict[int, Department] = {}
     
-    def add_student(self, student: Student) -> None:
-        """Добавление студента в университет."""
+    def add_student(self, student: Student) -> None:#Добавление студента в университет
         if student.person_id in self.students:
             raise UniversityError(f"Студент с ID {student.person_id} уже существует")
         self.students[student.person_id] = student
     
-    def add_professor(self, professor: Professor) -> None:
-        """Добавление преподавателя в университет."""
+    def add_professor(self, professor: Professor) -> None:#Добавление преподавателя в университет
         if professor.person_id in self.professors:
             raise UniversityError(f"Преподаватель с ID {professor.person_id} уже существует")
         self.professors[professor.person_id] = professor
     
-    def add_course(self, course: Course) -> None:
-        """Добавление курса в университет."""
+    def add_course(self, course: Course) -> None:#Добавление курса в университет
         if course.course_id in self.courses:
             raise UniversityError(f"Курс с ID {course.course_id} уже существует")
         self.courses[course.course_id] = course
     
-    def add_department(self, department: Department) -> None:
-        """Добавление факультета в университет."""
+    def add_department(self, department: Department) -> None:#Добавление факультета в университет
         if department.department_id in self.departments:
             raise UniversityError(f"Факультет с ID {department.department_id} уже существует")
         self.departments[department.department_id] = department
     
-    def enroll_student_in_course(self, student_id: int, course_id: int) -> None:
-        """Запись студента на курс."""
+    def enroll_student_in_course(self, student_id: int, course_id: int) -> None:#Запись студента на курс
         if student_id not in self.students:
             raise StudentNotFoundError(f"Студент с ID {student_id} не найден")
         if course_id not in self.courses:
@@ -335,8 +292,7 @@ class University:
         course.enroll_student(student_id)
         student.enroll_in_course(course_id, course.name)
     
-    def assign_grade_to_student(self, student_id: int, course_id: int, grade: float) -> None:
-        """Выставление оценки студенту за курс."""
+    def assign_grade_to_student(self, student_id: int, course_id: int, grade: float) -> None: #Выставление оценки студенту за курс
         if student_id not in self.students:
             raise StudentNotFoundError(f"Студент с ID {student_id} не найден")
         if course_id not in self.courses:
@@ -344,8 +300,7 @@ class University:
         
         self.students[student_id].add_grade(course_id, grade)
     
-    def get_student_info(self, student_id: int) -> Dict[str, Any]:
-        """Получение полной информации о студенте."""
+    def get_student_info(self, student_id: int) -> Dict[str, Any]: # Получение информации о студентах
         if student_id not in self.students:
             raise StudentNotFoundError(f"Студент с ID {student_id} не найден")
         
@@ -369,7 +324,6 @@ class University:
         return student_data
     
     def save_to_json(self, filename: str) -> None:
-        """Сохранение данных в JSON файл."""
         try:
             data = {
                 'university_name': self.name,
@@ -389,7 +343,6 @@ class University:
             raise FileOperationError(f"Ошибка при сохранении в JSON: {str(e)}")
     
     def load_from_json(self, filename: str) -> None:
-        """Загрузка данных из JSON файла."""
         if not os.path.exists(filename):
             raise FileOperationError(f"Файл {filename} не существует")
         
@@ -464,7 +417,6 @@ class University:
             raise FileOperationError(f"Ошибка чтения файла: {str(e)}")
     
     def save_to_xml(self, filename: str) -> None:
-        """Сохранение данных в XML файл."""
         try:
             root = ET.Element('university')
             
@@ -515,7 +467,6 @@ class University:
             raise FileOperationError(f"Ошибка при сохранении в XML: {str(e)}")
     
     def get_statistics(self) -> Dict[str, Any]:
-        """Получение статистики по университету."""
         total_enrollments = sum(len(course.enrolled_students) for course in self.courses.values())
         total_gpa = sum(student.get_gpa() for student in self.students.values())
         avg_gpa = round(total_gpa / len(self.students), 2) if self.students else 0
@@ -535,7 +486,6 @@ class University:
 
 
 def main():
-    """Основная функция демонстрации работы системы."""
     university = University("Технический Университет")
     
     try:
